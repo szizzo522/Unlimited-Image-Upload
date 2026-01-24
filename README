@@ -1,0 +1,94 @@
+# Multimodal Solver — Vision Solver GUI (Strict Output)
+
+A high-performance Windows-first multimodal solver that extracts questions from screenshots using Claude Vision and solves them using DeepSeek R1, delivering **strict, clean, minimal output** with zero formatting noise.
+
+Built for speed, accuracy, and production-grade reliability — designed to turn screenshots into answers with a **Vision → Reasoning → Strict Output** pipeline.
+
+The GUI displays ONLY:
+- Question number
+- Question text
+- Answer letter (if multiple choice)
+- Answer text
+
+No markdown spam. No unnecessary explanations. No clutter.
+
+---
+
+## Key Capabilities
+- Drag & drop screenshot ingestion (PNG, JPG, WebP, BMP, TIFF)
+- Multi-question extraction per image
+- Continuous reasoning memory across problems
+- Vision-based OCR + structured question parsing
+- Strict JSON-enforced model responses (format-locked)
+- Clean bold answer highlighting in UI
+- Zoomable output (Ctrl + MouseWheel / + / − / 0)
+- One-click clear reset (files + output)
+- Robust retry logic, API error handling, and timeout protection
+- Windows-optimized Tkinter GUI with tkinterdnd2
+
+---
+
+## Architecture Overview
+Image → Base64 Encoding → Claude Vision (Question Extraction) → Structured JSON  
+Structured JSON → DeepSeek R1 (Continuous Solve Context) → Strict Output  
+Final Output → GUI Renderer (Minimal, Clean, Human-Readable)
+
+---
+
+## Requirements
+Windows 10/11, Python 3.10+ (Python 3.14 supported), OpenRouter API key  
+Dependencies: requests, Pillow, tkinterdnd2
+
+---
+
+## Installation
+```bash
+git clone https://github.com/szizzo522/multimodal-solver.git
+cd multimodal-solver
+pip install requests pillow tkinterdnd2
+API Key Setup (DO NOT HARDCODE)
+PowerShell:
+
+powershell
+Copy code
+setx OPENROUTER_API_KEY "YOUR_KEY_HERE"
+Python reads:
+
+python
+Copy code
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+Run
+bash
+Copy code
+python vision_solver_gui.py
+Strict Output Schema (Internal)
+json
+Copy code
+{
+  "number": "1",
+  "question": "What is 2 + 2?",
+  "answer_letter": "B",
+  "answer_text": "4"
+}
+Project Structure
+vision_solver_gui.py — GUI + Vision/Reasoning Pipeline
+llm_solver.py — Model Interface Layer (if separated)
+requirements.txt — Dependency Manifest
+README.md — Documentation
+LICENSE — MIT
+
+Security & Best Practices
+Never commit API keys or secrets
+
+Use environment variables or secure vaults
+
+Exclude venvs, configs, and credentials via .gitignore
+
+License
+MIT — free to use, modify, and distribute.
+
+Author
+Samuel Zizzo
+Computer Science @ FGCU
+Security+, CySA+, Network+, A+
+Building elite multimodal AI tools, cybersecurity systems, and high-impact engineering projects
