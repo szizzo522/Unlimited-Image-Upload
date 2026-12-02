@@ -1,63 +1,317 @@
-# Multimodal Solver — Vision Solver GUI (Strict Output)
+<div align="center">
 
-A high-performance Windows-first multimodal solver that extracts questions from screenshots using Claude Vision and solves them using DeepSeek R1, delivering **strict, clean, minimal output** with zero formatting noise.
+# Multimodal Vision Solver
 
-Built for speed, accuracy, and production-grade reliability — designed to turn screenshots into answers with a **Vision → Reasoning → Strict Output** pipeline.
+### AI-Powered Image Analysis & Reasoning
 
-The GUI displays ONLY:
-- Question number
-- Question text
-- Answer letter (if multiple choice)
-- Answer text
+A Windows-first desktop application that transforms screenshots into
+structured questions and concise answers using multimodal artificial intelligence.
 
-No markdown spam. No unnecessary explanations. No clutter.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![AI](https://img.shields.io/badge/AI-Multimodal-purple?style=for-the-badge)
+![GUI](https://img.shields.io/badge/GUI-Tkinter-orange?style=for-the-badge)
 
----
-
-## Key Capabilities
-- Drag & drop screenshot ingestion (PNG, JPG, WebP, BMP, TIFF)
-- Multi-question extraction per image
-- Continuous reasoning memory across problems
-- Vision-based OCR + structured question parsing
-- Strict JSON-enforced model responses (format-locked)
-- Clean bold answer highlighting in UI
-- Zoomable output (Ctrl + MouseWheel / + / − / 0)
-- One-click clear reset (files + output)
-- Robust retry logic, API error handling, and timeout protection
-- Windows-optimized Tkinter GUI with tkinterdnd2
+</div>
 
 ---
 
-## Architecture Overview
-Image → Base64 Encoding → Claude Vision (Question Extraction) → Structured JSON  
-Structured JSON → DeepSeek R1 (Continuous Solve Context) → Strict Output  
-Final Output → GUI Renderer (Minimal, Clean, Human-Readable)
+## Overview
 
----
+Multimodal Vision Solver is a Python-based desktop application
+designed to extract, interpret, and solve questions contained
+within images.
 
-## Requirements
-Windows 10/11, Python 3.10+ (Python 3.14 supported), OpenRouter API key  
-Dependencies: requests, Pillow, tkinterdnd2
+The application combines Claude's vision capabilities with
+DeepSeek R1's reasoning capabilities through the OpenRouter API.
 
----
+Its two-stage architecture separates visual information extraction
+from analytical reasoning, delivering structured results through
+a lightweight graphical user interface.
+
+## Features
+
+| Feature | Description |
+|---|---|
+| Multimodal image analysis | Extracts questions and information from screenshots |
+| AI-powered reasoning | Processes extracted questions using DeepSeek R1 |
+| Drag-and-drop interface | Simplifies image ingestion |
+| Multiple image formats | Supports PNG, JPG, WebP, BMP, and TIFF |
+| Multi-question processing | Extracts multiple questions from a single image |
+| Context retention | Maintains reasoning context across questions |
+| Structured responses | Uses JSON-based response formatting |
+| Minimal output | Displays concise, readable answers |
+| Error handling | Includes retry logic and timeout protection |
+| Adjustable interface | Supports output zoom and keyboard shortcuts |
+| Session reset | Clears uploaded images and generated results |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Image Input] --> B[Image Processing]
+    B --> C[Base64 Encoding]
+    C --> D[OpenRouter API]
+    D --> E[Claude Vision]
+    E --> F[Structured Question Extraction]
+    F --> G[DeepSeek R1]
+    G --> H[Structured Answer Generation]
+    H --> I[GUI Output Renderer]
+    I --> J[Final Results]
+```
+
+### Processing Pipeline
+
+1. The user uploads an image through the desktop interface.
+2. The application processes and encodes the image.
+3. Claude Vision extracts questions and relevant information.
+4. Extracted information is passed to DeepSeek R1.
+5. The reasoning model generates structured answers.
+6. Results are formatted and displayed in the graphical interface.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming language | Python |
+| Graphical interface | Tkinter |
+| Drag-and-drop support | tkinterdnd2 |
+| Image processing | Pillow |
+| HTTP communication | Requests |
+| API gateway | OpenRouter |
+| Vision model | Claude |
+| Reasoning model | DeepSeek R1 |
+| Data serialization | JSON |
+| Image encoding | Base64 |
+
+## System Requirements
+
+- Windows 10 or Windows 11
+- Python 3.10 or later
+- Internet connection
+- Valid OpenRouter API key
+- Access to the configured AI models
 
 ## Installation
-```bash
-git clone https://github.com/szizzo522/multimodal-solver.git
-cd multimodal-solver
+
+### 1. Clone the Repository
+
+Open PowerShell and execute:
+
+```powershell
+git clone https://github.com/szizzo522/Unlimited-Image-Upload.git
+cd Unlimited-Image-Upload
+```
+
+### 2. Create a Virtual Environment
+
+```powershell
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```powershell
+python -m pip install --upgrade pip
 pip install requests pillow tkinterdnd2
-API Key Setup (DO NOT HARDCODE)
-PowerShell:
+```
 
-powershell
-Copy code
-setx OPENROUTER_API_KEY "YOUR_KEY_HERE"
-Python reads:
+### 4. Configure Your API Key
 
-python
-Copy code
-OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
-Run
-bash
-Copy code
+Obtain an API key from [OpenRouter](https://openrouter.ai/).
+
+Configure the environment variable using PowerShell:
+
+```powershell
+setx OPENROUTER_API_KEY "YOUR_API_KEY"
+```
+
+Restart PowerShell after setting the environment variable.
+
+Alternatively, configure the key for the current PowerShell session:
+
+```powershell
+$env:OPENROUTER_API_KEY = "YOUR_API_KEY"
+```
+
+Never hardcode API credentials directly into the source code.
+
+### 5. Launch the Application
+
+```powershell
 python vision_solver_gui.py
+```
+
+## Usage
+
+1. Launch the application.
+2. Drag and drop a supported image into the interface.
+3. Allow the application to extract and process the questions.
+4. Review the generated results.
+5. Clear the session when finished.
+
+### Output Format
+
+The graphical interface is designed to display:
+
+- Question number
+- Extracted question text
+- Answer letter, when applicable
+- Answer text
+
+The application prioritizes concise output without unnecessary
+formatting or explanatory text.
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Ctrl + Mouse Wheel | Adjust output zoom |
+| Ctrl + Plus | Increase zoom |
+| Ctrl + Minus | Decrease zoom |
+| Ctrl + 0 | Reset zoom |
+
+## Supported Image Formats
+
+| Format | Extension |
+|---|---|
+| Portable Network Graphics | `.png` |
+| JPEG | `.jpg`, `.jpeg` |
+| WebP | `.webp` |
+| Bitmap | `.bmp` |
+| Tagged Image File Format | `.tiff`, `.tif` |
+
+## Repository Structure
+
+```text
+Unlimited-Image-Upload/
+├── vision_solver_gui.py
+├── README.md
+├── LICENSE
+└── .gitignore
+```
+
+## Security & Privacy
+
+The application communicates with external AI services through
+the OpenRouter API.
+
+Users should observe the following security practices:
+
+- Store API credentials in environment variables.
+- Never commit API keys or authentication tokens.
+- Avoid uploading confidential or personally identifiable information.
+- Review applicable third-party data handling policies.
+- Monitor API usage and associated costs.
+- Rotate credentials immediately if they become exposed.
+
+Images and extracted content are transmitted to external AI
+services for processing. This application is not an offline
+or fully local inference solution.
+
+## Limitations
+
+- AI-generated answers may be inaccurate or incomplete.
+- Processing speed depends on network connectivity and API availability.
+- Model availability may change over time.
+- API usage may incur charges.
+- Image quality can affect question extraction accuracy.
+- Processing is subject to provider rate limits and context limits.
+
+Users should independently verify important generated results.
+
+## Troubleshooting
+
+### Missing Dependencies
+
+```powershell
+pip install requests pillow tkinterdnd2
+```
+
+### API Authentication Error
+
+Verify that the `OPENROUTER_API_KEY` environment variable is
+configured correctly.
+
+### Python Not Recognized
+
+Verify your Python installation:
+
+```powershell
+python --version
+```
+
+Ensure Python is included in your Windows PATH.
+
+### PowerShell Virtual Environment Activation Error
+
+If PowerShell prevents virtual environment activation, use:
+
+```powershell
+.\.venv\Scripts\python.exe vision_solver_gui.py
+```
+
+### API Timeout or Rate Limit
+
+Check your internet connection, OpenRouter account balance,
+provider availability, and API rate limits.
+
+## Roadmap
+
+Potential future improvements include:
+
+- Configurable AI model selection
+- Local model inference
+- Batch image processing
+- PDF document support
+- Export to JSON and CSV
+- Processing history
+- Token usage and cost monitoring
+- Automated testing
+- Cross-platform compatibility
+- Modular application architecture
+
+## Contributing
+
+Contributions, feature suggestions, and bug reports are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement and test your changes.
+4. Submit a pull request.
+
+## Responsible Use
+
+This project is intended for legitimate research, accessibility,
+document analysis, personal productivity, and educational use.
+
+Users are responsible for complying with applicable laws,
+institutional policies, academic integrity requirements,
+and third-party service terms.
+
+## License
+
+This project is distributed under the MIT License.
+
+See the [LICENSE](LICENSE) file for additional information.
+
+---
+
+<div align="center">
+
+**Developed by Samuel Zizzo**
+
+[GitHub Profile](https://github.com/szizzo522)
+
+*Don't expose your API keys.*
+
+![GitHub Stars](https://img.shields.io/github/stars/szizzo522/Unlimited-Image-Upload?style=social)
+
+</div>
